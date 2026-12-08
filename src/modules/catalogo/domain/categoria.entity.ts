@@ -1,4 +1,5 @@
 import { CriarCategoriaProps, ICategoria } from "./categoria.type";
+import { CategoriaExceptions } from "./categoria.exception";
 
 export class Categoria implements ICategoria {
 
@@ -37,15 +38,15 @@ export class Categoria implements ICategoria {
     public set nome(value: string) {
 
         if (value === null || value === undefined) {
-            throw Error("Nome da categoria com nome nulo ou indefinido");
+            throw new CategoriaExceptions.NomeCategoriaNuloOuIndefinido;
         }
 
         if (value.trim().length < 3) {
-            throw Error("Nome da categoria não possui um tamanho mínimo válido.")
+            throw new CategoriaExceptions.NomeCategoriaTamanhoMinimoInvalido;
         }
 
         if (value.trim().length > 50) {
-            throw Error("Nome da categoria não possui um tamanho máximo válido.");
+            throw new CategoriaExceptions.NomeCategoriaTamanhoMaximoInvalido;
         }
         
         this._nome = value;
