@@ -5,10 +5,15 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "sourceMap": true,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "strict": true,
     "strictPropertyInitialization": false,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
-  }
+  },
+  "include": [
+    "src/**/*"
+  ]
 }

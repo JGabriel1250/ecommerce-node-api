@@ -34,12 +34,16 @@ class NomeCategoriaTamanhoMaximoInvalido extends CategoriaException {
 }
 
 const CategoriaExceptions = {
-    CategoriaException: CategoriaException,
-    NomeCategoriaNuloOuIndefinido: NomeCategoriaNuloOuIndefinido,
-    NomeCategoriaTamanhoMinimoInvalido: NomeCategoriaTamanhoMinimoInvalido,
-    NomeCategoriaTamanhoMaximoInvalido: NomeCategoriaTamanhoMaximoInvalido
-}
+    CategoriaException,
+    NomeCategoriaNuloOuIndefinido,
+    NomeCategoriaTamanhoMinimoInvalido,
+    NomeCategoriaTamanhoMaximoInvalido
+};
 
 export {
-    CategoriaExceptions
-}
+    CategoriaExceptions,
+    CategoriaException,
+    NomeCategoriaNuloOuIndefinido,
+    NomeCategoriaTamanhoMinimoInvalido,
+    NomeCategoriaTamanhoMaximoInvalido
+};
