@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { METHODS } from "node:http";
+import { IDEntityUUIDInvalid } from "./domain.exception";
 
 //Método que verifica se é a instância de uma entidade
 
@@ -21,6 +22,11 @@ export abstract class Entity<T> {
         return this._id;
     }
     public set id(value: string) {
+
+        if (!Entity.validUUID(value)){
+            throw new IDEntityUUIDInvalid();
+        }
+        
         this._id = value;
     }
 
@@ -43,4 +49,9 @@ export abstract class Entity<T> {
     
         return this._id == object._id
     }
+
+    public static validUUID(UUID: string): boolean {
+        let padraoUUID: RegExp = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+        return padraoUUID.test(UUID);
+    } 
 }    
