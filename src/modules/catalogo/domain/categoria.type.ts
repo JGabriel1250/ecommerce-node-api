@@ -2,7 +2,7 @@
 //Auxilia na criação de invariantes e modelos ricos
 
 interface ICategoria {
-    id: string;
+    id?: string;
     nome: string;
 }
 
@@ -11,4 +11,8 @@ interface ICategoria {
 
 type CriarCategoriaProps = Omit <ICategoria, "id">;
 
-export {ICategoria, CriarCategoriaProps};
+//Atributos que são necessários para recuperar uma categoria
+
+type RecuperarCategoriaProps = Required<ICategoria>;
+
+export {ICategoria, CriarCategoriaProps, RecuperarCategoriaProps};

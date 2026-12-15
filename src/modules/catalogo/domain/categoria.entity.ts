@@ -1,35 +1,28 @@
 import { CriarCategoriaProps, ICategoria } from "./categoria.type";
 import { CategoriaExceptions } from "./categoria.exception";
+import { randomUUID } from "node:crypto";
+import { Entity } from "../../../shared/domain/entity";
 
-export class Categoria implements ICategoria {
+export class Categoria extends Entity<ICategoria> implements ICategoria {
 
-    private _id: string;
+   
     private _nome: string;
 
 
     private constructor(categoria: ICategoria) {
-        this.id = categoria.id;
+        super(categoria.id);
         this.nome = categoria.nome;
     }
 
     // Static Factory Method
 
     public static criar(props: CriarCategoriaProps): Categoria {
-        let id = "1234"; //Refatorar para gerar id com UUID
         let { nome } = props;
-        return new Categoria({id, nome});
+        return new Categoria({nome});
     }
 
 
     // Getters and Setters
-
-    public get id(): string {
-        return this._id;
-    }
-
-    public set id(value: string) {
-        this._id = value;
-    }
 
     public get nome(): string {
         return this._nome;
