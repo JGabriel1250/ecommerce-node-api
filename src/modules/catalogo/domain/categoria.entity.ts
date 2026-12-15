@@ -1,4 +1,4 @@
-import { CriarCategoriaProps, ICategoria } from "./categoria.type";
+import { CriarCategoriaProps, ICategoria, RecuperarCategoriaProps } from "./categoria.type";
 import { CategoriaExceptions } from "./categoria.exception";
 import { randomUUID } from "node:crypto";
 import { Entity } from "../../../shared/domain/entity";
@@ -19,6 +19,10 @@ export class Categoria extends Entity<ICategoria> implements ICategoria {
     public static criar(props: CriarCategoriaProps): Categoria {
         let { nome } = props;
         return new Categoria({nome});
+    }
+
+    public static recuperar(props: RecuperarCategoriaProps): Categoria {
+        return new Categoria(props);
     }
 
 
