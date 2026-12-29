@@ -2,6 +2,7 @@ import { CriarCategoriaProps, ICategoria, RecuperarCategoriaProps } from "./cate
 import { CategoriaExceptions } from "./categoria.exception";
 import { randomUUID } from "node:crypto";
 import { Entity } from "../../../shared/domain/entity";
+import { CategoriaMap } from "../mappers/categoria.map";
 
 export class Categoria extends Entity<ICategoria> implements ICategoria {
 
@@ -23,6 +24,12 @@ export class Categoria extends Entity<ICategoria> implements ICategoria {
 
     public static recuperar(props: RecuperarCategoriaProps): Categoria {
         return new Categoria(props);
+    }
+
+    // Métodos
+
+    public toDTO(): ICategoria {
+        return CategoriaMap.toDTO(this);
     }
 
 
