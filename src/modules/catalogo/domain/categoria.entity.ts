@@ -1,6 +1,5 @@
 import { CriarCategoriaProps, ICategoria, RecuperarCategoriaProps } from "./categoria.type";
 import { CategoriaExceptions } from "./categoria.exception";
-import { randomUUID } from "node:crypto";
 import { Entity } from "../../../shared/domain/entity";
 import { CategoriaMap } from "../mappers/categoria.map";
 
