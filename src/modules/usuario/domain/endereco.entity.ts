@@ -41,7 +41,7 @@ class Endereco extends Entity<IEndereco> implements IEndereco {
         }
 
         const regexCEP = /^\d{5}-\d{3}$/;
-        if (!regexCEP.test(value.trim())) {
+        if (!regexCEP.test(value)) {
             throw new CEPEnderecoFormatoInvalido();
         }
 

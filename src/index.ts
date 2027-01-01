@@ -1,4 +1,3 @@
-import { json } from "node:stream/consumers";
 import { Categoria } from "./modules/catalogo/domain/categoria.entity"
 import { RecuperarCategoriaProps } from "./modules/catalogo/domain/categoria.type";
 import { DomainException } from "./shared/domain/domain.exception";

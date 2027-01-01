@@ -47,6 +47,7 @@ describe("Entidade Endereço", () => {
         expect(() => Endereco.criar(criarPropsValidas({ cep: "49360000" }))).toThrow(CEPEnderecoFormatoInvalido);
         expect(() => Endereco.criar(criarPropsValidas({ cep: "4936-000" }))).toThrow(CEPEnderecoFormatoInvalido);
         expect(() => Endereco.criar(criarPropsValidas({ cep: "abcde-fgh" }))).toThrow(CEPEnderecoFormatoInvalido);
+        expect(() => Endereco.criar(criarPropsValidas({ cep: " 49360-000 " }))).toThrow(CEPEnderecoFormatoInvalido);
     });
 
     it("Não deve criar um endereço com rua nula ou indefinida", () => {

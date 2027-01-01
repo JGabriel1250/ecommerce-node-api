@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { METHODS } from "node:http";
 import { IDEntityUUIDInvalid } from "./domain.exception";
 
 //Método que verifica se é a instância de uma entidade
